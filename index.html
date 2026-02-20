@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAZE CHASER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── START ─────────────────────────── -->
+  <div id="screen-start" class="screen active">
+    <div class="start-layout">
+      <div class="start-left">
+        <div>
+          <div class="game-label">v0.1 · arcade</div>
+          <h1 class="game-title">MAZE<span>CHASER</span></h1>
+          <p class="game-desc">Atrapa la bola antes de que se acabe el tiempo. Bloquea sus rutas de escape. Piensa antes de moverte.</p>
+        </div>
+        <div class="controls-block">
+          <div class="controls-title">Controles</div>
+          <div class="control-row">
+            <span class="key">↑</span><span class="key">↓</span><span class="key">←</span><span class="key">→</span>
+            <span>Mover</span>
+          </div>
+          <div class="control-row">
+            <span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">Z</span>
+            <span>Bloquear ↑ ← → ↓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-right">
+        <div>
+          <div class="diff-label-title">Dificultad</div>
+          <div class="difficulty-picker">
+            <button class="diff-btn active" data-diff="easy">Fácil</button>
+            <button class="diff-btn" data-diff="medium">Medio</button>
+            <button class="diff-btn" data-diff="hard">Difícil</button>
+          </div>
+          <div class="diff-info" id="diff-info"></div>
+        </div>
+        <button class="btn-main" id="btn-start">JUGAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GAME ──────────────────────────── -->
+  <div id="screen-game" class="screen">
+    <div id="hud">
+      <div class="hud-item">
+        <span class="hud-label">Tiempo</span>
+        <span class="hud-value" id="hud-timer">2:00</span>
+      </div>
+      <div class="hud-item hud-center">
+        <span class="hud-label">Modo</span>
+        <span class="hud-value" id="hud-diff">—</span>
+        <span class="hud-shield" id="hud-shield" style="opacity:0"></span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Bloqueos</span>
+        <span class="hud-value" id="hud-blocks">—</span>
+      </div>
+    </div>
+    <button id="btn-end-game">END GAME</button>
+    <canvas id="gameCanvas"></canvas>
+    <div id="block-hint" class="block-hint hidden">W · A · S · Z — bloquear pasillo</div>
+  </div>
+
+  <!-- ── WIN ───────────────────────────── -->
+  <div id="screen-win" class="screen">
+    <div class="result-card win-card">
+      <span class="result-tag">Partida ganada</span>
+      <h2 class="result-title">ATRAPADA.</h2>
+      <p class="result-sub">La bola no tenía escapatoria.</p>
+      <button class="btn-main" id="btn-win-again">JUGAR DE NUEVO</button>
+    </div>
+  </div>
+
+  <!-- ── LOSE ──────────────────────────── -->
+  <div id="screen-lose" class="screen">
+    <div class="result-card lose-card">
+      <span class="result-tag">Partida perdida</span>
+      <h2 class="result-title">ESCAPE.</h2>
+      <p class="result-sub" id="lose-reason">El tiempo se acabó.</p>
+      <button class="btn-main" id="btn-lose-again">INTENTAR DE NUEVO</button>
+    </div>
+  </div>
+
+  <!-- ── SOLUTION ─────────────────────── -->
+  <div id="screen-solution" class="screen">
+    <div class="solution-card">
+      <div class="solution-header">
+        <div>
+          <span class="result-tag" style="color:var(--safe)">Solución óptima</span>
+          <h2 class="result-title" style="font-size:36px;margin:6px 0 2px">ASÍ SE ATRAPA</h2>
+          <p class="result-sub" id="solution-desc"></p>
+        </div>
+        <button class="btn-main" id="btn-solution-play" style="width:auto;padding:14px 32px;font-size:16px">JUGAR DE NUEVO</button>
+      </div>
+      <div class="solution-canvas-wrap">
+        <canvas id="solutionCanvas"></canvas>
+      </div>
+      <p class="solution-legend">
+        <span class="legend-dot" style="background:var(--safe)"></span> Bloqueos de la solución óptima &nbsp;·&nbsp;
+        <span class="legend-dot" style="background:var(--player)"></span> Jugador &nbsp;·&nbsp;
+        <span class="legend-dot" style="background:var(--bot)"></span> Bot
+      </p>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
